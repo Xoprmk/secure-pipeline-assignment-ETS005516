@@ -1,4 +1,4 @@
-# Severity-based CI security policy. Enforced by security.yml.
+# Severity-based policy and scanner scope.
 security_gates:
   hard_gate:
     severities: [CRITICAL, HIGH]
@@ -10,9 +10,16 @@ security_gates:
     merge_blocking: false
     report_artifact: trivy-medium-low-report
 
+iac_scope_exclusions:
+  checkov_skip_checks:
+    - CKV_AWS_18  # Logging sink resource is outside this classroom demo's provisioned scope.
+    - CKV_AWS_144 # Cross-region replication requires a separate destination/role not provisioned here.
+    - CKV2_AWS_62 # Event notifications require a subscribed event target not provisioned here.
+  rationale: "These scope exclusions are explicit and do not suppress the S3 public-access-block, versioning, lifecycle, or encryption controls configured in terraform/main.tf."
+
 exceptions:
   - cve: CVE-2021-44228
     action: ignore
-    reason: "Temporary classroom example exception; verify applicability and document rationale before relying on it."
+    reason: "Time-limited classroom policy example; verify applicability and document rationale before relying on it."
     owner: "Abenezer Biruk"
-    expires: "2027-01-21" # 30 days after 2026-12-22; reassess and remove/renew
+    expires: "2027-01-21" # 30 days after 2026-12-22; reassess, then remove or renew
