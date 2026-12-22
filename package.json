@@ -1,0 +1,12 @@
+{
+  "name": "secure-pipeline-assignment",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small Node.js application used to demonstrate defensive CI/CD security checks.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
