@@ -1,0 +1,19 @@
+# Demonstration policy for triaging security scanner findings.
+# Critical and high findings should block a release after validation.
+# Medium findings should be reviewed and tracked.
+# Low and informational findings should be recorded for awareness.
+
+severity_policy:
+  critical: fail
+  high: fail
+  medium: review
+  low: report
+  informational: report
+
+exceptions:
+  # Add a documented, time-limited exception only after review.
+  # - tool: example-scanner
+  #   rule: RULE-ID
+  #   reason: "Documented rationale"
+  #   owner: "Responsible reviewer"
+  #   expires: "YYYY-MM-DD"
