@@ -8,7 +8,7 @@
     "test": "node --check server.js && node --check config.js"
   },
   "dependencies": {
-    "lodash": "^4.17.21"
+    "lodash": "^4.18.1"
   },
   "engines": {
     "node": ">=20"
