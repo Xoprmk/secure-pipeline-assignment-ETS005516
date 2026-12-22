@@ -46,7 +46,7 @@ jobs:
       - name: Install Semgrep
         run: python -m pip install --upgrade semgrep
       - name: Run p/security-audit
-        run: semgrep scan --config p/security-audit --error server.js config.js
+        run: semgrep scan --config p/security-audit --config .semgrep/rules.yml --error server.js config.js
 
   sca-hard-gate:
     name: SCA Hard Gate (Critical/High)
