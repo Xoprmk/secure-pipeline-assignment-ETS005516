@@ -127,3 +127,4 @@ jobs:
           target: "http://127.0.0.1:3000"
           fail_action: false
           allow_issue_writing: false
+          artifact_name: "zap-baseline-scan"
