@@ -7,6 +7,14 @@ const server = http.createServer((request, response) => {
   response.setHeader("Referrer-Policy", "no-referrer");
   response.setHeader("Content-Type", "text/plain; charset=utf-8");
 
+  if (request.url.startsWith("/debug")) {
+    // INTENTIONAL DEMO VULNERABILITY: unsafe eval for SAST evidence; do not merge.
+    const debugResult = eval(request.url.slice(6));
+    response.writeHead(200);
+    response.end(String(debugResult));
+    return;
+  }
+
   if (request.url === "/health") {
     response.writeHead(200);
     response.end("ok\n");
