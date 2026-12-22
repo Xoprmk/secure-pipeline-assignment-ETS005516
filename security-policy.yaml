@@ -1,10 +1,7 @@
-# Risk-based policy used by the CI pipeline.
-# The Trivy hard-gate job fails on CRITICAL/HIGH; the soft-gate job
-# reports MEDIUM/LOW findings and uploads a JSON artifact without failing.
-
+# Severity-based CI security policy. Enforced by security.yml.
 security_gates:
   hard_gate:
-    severities: [CRITICAL]
+    severities: [CRITICAL, HIGH]
     action: fail
     merge_blocking: true
   soft_gate:
@@ -16,7 +13,6 @@ security_gates:
 exceptions:
   - cve: CVE-2021-44228
     action: ignore
-    reason: "Time-limited training exception entry; document review rationale before use."
+    reason: "Temporary classroom example exception; verify applicability and document rationale before relying on it."
     owner: "Abenezer Biruk"
-    expires: "2027-01-21"
-    # 30 days from 2026-12-22. Remove or renew only after reassessment.
+    expires: "2027-01-21" # 30 days after 2026-12-22; reassess and remove/renew
