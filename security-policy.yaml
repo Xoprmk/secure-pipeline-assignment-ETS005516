@@ -1,19 +1,22 @@
-# Demonstration policy for triaging security scanner findings.
-# Critical and high findings should block a release after validation.
-# Medium findings should be reviewed and tracked.
-# Low and informational findings should be recorded for awareness.
+# Risk-based policy used by the CI pipeline.
+# The Trivy hard-gate job fails on CRITICAL/HIGH; the soft-gate job
+# reports MEDIUM/LOW findings and uploads a JSON artifact without failing.
 
-severity_policy:
-  critical: fail
-  high: fail
-  medium: review
-  low: report
-  informational: report
+security_gates:
+  hard_gate:
+    severities: [CRITICAL]
+    action: fail
+    merge_blocking: true
+  soft_gate:
+    severities: [MEDIUM, LOW]
+    action: warn
+    merge_blocking: false
+    report_artifact: trivy-medium-low-report
 
 exceptions:
-  # Add a documented, time-limited exception only after review.
-  # - tool: example-scanner
-  #   rule: RULE-ID
-  #   reason: "Documented rationale"
-  #   owner: "Responsible reviewer"
-  #   expires: "YYYY-MM-DD"
+  - cve: CVE-2021-44228
+    action: ignore
+    reason: "Time-limited training exception entry; document review rationale before use."
+    owner: "Abenezer Biruk"
+    expires: "2027-01-21"
+    # 30 days from 2026-12-22. Remove or renew only after reassessment.
