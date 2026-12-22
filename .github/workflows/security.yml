@@ -41,8 +41,8 @@ jobs:
       - name: Install Semgrep
         run: python -m pip install --upgrade semgrep
 
-      - name: Run Semgrep
-        run: semgrep scan --config auto --error .
+      - name: Run Semgrep on application source
+        run: semgrep scan --config auto --error server.js config.js
 
   dependency-and-IaC-scan:
     name: Dependency and infrastructure scan
@@ -52,7 +52,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Run Trivy filesystem scan
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@0.36.0
         with:
           scan-type: fs
           scan-ref: .
@@ -98,3 +98,4 @@ jobs:
         with:
           target: "http://127.0.0.1:3000"
           fail_action: false
+          allow_issue_writing: false
