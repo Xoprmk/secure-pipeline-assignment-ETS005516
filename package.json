@@ -4,7 +4,11 @@
   "private": true,
   "description": "A small Node.js application used to demonstrate defensive CI/CD security checks.",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node --check server.js && node --check config.js"
+  },
+  "dependencies": {
+    "lodash": "^4.17.21"
   },
   "engines": {
     "node": ">=20"
