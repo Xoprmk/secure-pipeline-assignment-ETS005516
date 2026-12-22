@@ -7,11 +7,11 @@
 https://github.com/Xoprmk/secure-pipeline-assignment-ETS005516
 
 ## Security controls implemented
-- Build job installs dependencies and runs Node syntax smoke checks.
+- Build job installs dependencies and runs Node.js syntax smoke checks.
 - Gitleaks scans repository history for committed credentials.
 - Semgrep uses `p/security-audit` against application source.
-- Trivy hard gate fails on CRITICAL/HIGH findings; separate soft gate reports MEDIUM/LOW and uploads a JSON artifact. The project uses patched lodash 4.17.21 as a dependency demonstration.
-- Checkov assesses Terraform. S3 public access is blocked; versioning, a lifecycle rule, and AWS KMS default encryption are configured. Three Checkov checks outside the demonstration's provisioned scope are explicitly listed in the policy with rationale.
+- Trivy hard gate fails on CRITICAL/HIGH findings; separate soft gate reports MEDIUM/LOW and uploads JSON. Lodash is pinned by lockfile at patched version 4.18.1.
+- Checkov assesses Terraform. S3 public access is blocked; versioning, lifecycle cleanup/expiration, and AWS KMS default encryption are configured. Three out-of-scope checks are explicitly listed in the policy with rationale.
 - OWASP ZAP baseline DAST job depends on `build` using `needs: build` and scans the running local test service.
 
 ## Security policy
