@@ -1,0 +1,6 @@
+rules:
+  - id: insecure-eval-call
+    languages: [javascript]
+    severity: ERROR
+    message: Avoid eval; it can execute attacker-controlled JavaScript.
+    pattern: eval(...)
